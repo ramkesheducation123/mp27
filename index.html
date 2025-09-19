@@ -1,0 +1,1136 @@
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link link href='https://fonts.googleapis.com/css?family=Anek Devanagari' rel='stylesheet'>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #c1cefa; font-family:anek devanagari; user-select:none; margin: 0 10px;
+ }
+    .card { background-color: orange; color: white; border-radius: 2rem 2rem 0rem 0rem; margin-top:120px; padding: 2rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .option { border: 1px solid rgb(52,52,21,0.2); border-radius: 1rem; padding: 0.5rem 1rem; margin: 0.5rem 0; color:#000; font-size:13px; cursor: pointer; }
+    #questionText {color:#000; line-height:1.7; font-weight:700; font-size:14.5px;}
+    
+   .quiz-card {
+    background: white;
+    color: #000;
+    border-radius: 0.5rem;
+    padding: 1rem 1rem 4rem 1rem;
+    width: 100%;
+      max-width: 480px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.52);
+  }
+ #timerrcm7 {
+    width: 38px;
+    position:absolute;
+    height: 38px;
+    right:45px;
+    margin-top:-28px;
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(128, 0, 128, 0.2);
+    transition: background 0.3s ease;
+  }
+
+  /* Timer Blinking Animation */
+  .blink {
+    animation: blinker 1s linear infinite;
+  }
+
+  @keyframes blinker {
+    50% { opacity: 0.3; }
+  }
+
+  /* Timer Alert Text */
+  #timerrcm7Text {
+    font-size: 9px;
+    position:absolute;
+    color: red; /* Tailwind red-600 */
+    font-weight: 600;
+    width:70px;
+    margin-top:14px;
+    background:#fff;
+    line-height:20px;
+    padding:0px 5px;
+    border-radius:25px 20px 0px 0px;
+    right:30px;
+    animation: fadeIn 0.4s ease-in-out;
+    min-height: 1.2rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Timer Section Container */
+  #timerSection {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  
+  input[type="checkbox"] {
+  width: 1rem;
+  height: 0.7rem;
+}
+    .correct { background-color: #52c55e !important; }
+    .wrong { background-color: #ef5252 !important; }
+    .selected { background-color: #c084fc !important; }
+    
+     .shake-error {
+    color: red;
+    animation: shake 0.3s;
+  }
+
+  .shake-error input[type="checkbox"] {
+    outline: 2px solid red;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    52% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+  }
+  
+@keyframes zoomOut {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-out {
+  animation: zoomOut 0.3s ease-out;
+}
+
+@keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.3);
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 1.5s infinite ease-in-out;
+  }
+  
+  #topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+
+  #quizTitle {
+    font-size: 13px;
+    letter-spacing:0.5px;
+    font-weight: 700;
+    line-height:1.5;
+    color: orange;
+  }
+ 
+ .palette-scroll-container {
+  display: flex;
+  flex-wrap: wrap;              /* ✅ लाइन ब्रेक की अनुमति */
+  max-height: 76px;            /* ✅ कंटेनर की सीमित ऊँचाई */
+  overflow-y: auto;             /* ✅ नीचे की ओर scroll */
+  overflow-x: hidden;           /* ✅ horizontal scroll बंद */
+  gap: 10px;
+  padding: 10px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+}
+
+.palette-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+.palette-scroll-container::-webkit-scrollbar-thumb {
+  background-color: red;
+  border-radius: 4px;
+}
+.palette-btn {
+  width: 1.5rem;                 /* w-8 */
+  height: 1.5rem;                /* h-8 */
+  border-radius: 9999px;       /* rounded-full */
+  border: 1px solid #ccc;      /* border */
+  font-size: 9px;         /* text-sm */
+  font-weight: 700;            /* font-bold */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: gray;   /* default background */
+  color: #fff;              /* default purple text */
+}
+
+/* जब currentQuestion हो */
+.palette-btn.current {
+  outline: 2px solid #facc15;  /* ring-yellow-300 */
+  outline-offset: 1px;
+}
+
+/* सही उत्तर */
+.palette-btn.correct {
+  background-color: #22c55e;   /* bg-green-500 */
+  color: white;
+}
+
+/* गलत उत्तर */
+.palette-btn.wrong {
+  background-color: #ef4444;   /* bg-red-500 */
+  color: white;
+}
+  </style>
+  <style>
+.option.shake-error {
+  animation: shake 0.5s;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+
+<body class="flex flex-col items-center justify-center min-h-screen">
+<div id="loaderOverlay" class="fixed inset-0 bg-white flex flex-col items-center justify-center z-[9999]">
+  <div class="w-20 h-20 rounded-full bg-red-500 opacity-70 animate-pulse-ring mb-6"></div>
+  <div class="text-red-800 text-lg font-semibold animate-pulse">Loading…</div>
+</div>
+<div id="consentScreenrcm7" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden px-0">
+  <div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md text-center text-purple-900 mx-2 relative overflow-visible">
+    
+    <!-- ✅ Image appearing from inside the popup (30% hidden below) -->
+    <div class="relative w-full overflow-hidden" style="margin-top: -60px; height: 150px; border-radius:20px;">
+      <img 
+        src="https://m2.getsitecontrol.com/images/273034/52b98c2e75bb6ed1fb71701dc46592b1_323978290.jpeg" 
+        class="w-full h-auto object-cover rounded-t-[2rem] relative z-10"
+        style="margin-bottom: -30px;"
+      />
+    </div>  
+  
+    <div class="bg-white rounded-2xl py-1 px-2 shadow-md p-1 mb-4">
+  <!-- Title -->
+  <h2 class="text-lg font-bold text-red-600 border-b pb-2 mb-3">म.प्र. सामान्य ज्ञान <p style="color:#000; font-size:12px;">Quiz - 27</p></h2>
+
+  <!-- Flex Fields -->
+  <div class="flex flex-wrap justify-between text-sm text-gray-800 gap-2">
+    
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">कुल प्रश्न</div>
+      <div class="text-sm font-bold text-purple-800">20</div>
+    </div>
+
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">समय</div>
+      <div class="text-sm font-bold text-purple-800">30s / प्रश्न</div>
+    </div>
+
+    <div class="flex-1 min-w-[100px] bg-purple-50 px-4 py-3 rounded-lg shadow-inner border border-purple-200">
+      <div class="font-semibold text-gray-600">भाषा</div>
+      <div class="text-sm font-bold text-purple-800">हिंदी</div>
+    </div>
+  </div>
+</div>
+   <div class="pt-3">
+      <label class="inline-flex items-center justify-center space-x-2 consent-box">
+        <input type="checkbox" id="consentCheckbox" class="form-checkbox text-purple-600 h-4 w-4">
+        <span class="text-sm">मैं Test देने के लिए तैयार हूँ</span>
+      </label><br>
+      <button id="startQuizBtn" onclick="acceptConsent()" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-7 rounded-full transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+        ✅ हाँ, शुरू करें
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div id="continueModalrcm7" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-2xl p-6 w-80 text-center shadow-xl">
+    <h2 class="text-xl font-semibold mb-2 text-purple-700"><img width="30" src="https://www.svgrepo.com/show/438621/history-round.svg" style="position:absolute; margin-top:-10px; margin-left:-10px; vertical-align: middle;" /> पिछली क्विज़ मिली</h2>
+    <p class="text-gray-600 mb-4">आपने पहले भी इस टेस्ट को attempt किया है किसी कारण से आपने इसे बीच में ही छोड़ दिया था क्या आप इस टेस्ट को वहीं से जारी रखना चाहेंगे?</p>
+    <div class="flex justify-between">
+      <button onclick="resumeQuiz()" class="bg-green-600 text-white px-4 py-2 rounded-full">🚀   जी, हाँ</button>
+      <button onclick="startFresh()" class="bg-red-300 text-black-800 px-4 py-2 rounded-full">❌   नहीं</button>
+    </div>
+  </div>
+</div>
+<!-- Quiz Page -->
+<div id="quizPagercm7" class="quiz-card w-96 hidden">
+<div id="topBar" class="flex justify-between items-center bg-white shadow p-3 rounded-xl mb-4">
+  <div id="quizTitle" class="text-sm font-semibold text-gray-800">म.प्र. सामान्य ज्ञान<br><span style="font-size:10px; color:#ccc; letter-spacing:0.5px;">Quiz - 27</span></div>
+   <div id="timerSection">
+  <div id="timerrcm7">30s</div>
+  <div id="timerrcm7Text"></div>
+</div>
+</div>
+  <div  id="questionPalettercm7" class="palette-scroll-container">
+</div>
+  <div class="flex justify-between">
+    <button onclick="prevPage()"></button>
+    <span style="position:absolute; margin-top:-20px; font-size:13px; color:transparent; left:38px;"><span id="questionCounterrcm7"></span></span>
+  </div>
+  <br>
+  <div id="question" class="text-sm font-medium mb-4 bg-red-100 p-4 rounded-xl w-full shadow-sm"><p id="questionText" class="mb-4"></p></div>
+  <div id="optionsContainer"></div>
+  <div id="descriptionBox" style="
+  display: none;
+  background: #f1f1f1;
+  margin-top: 10px;
+  padding: 12px;
+  line-height:1.7;
+  font-size:12px;
+  border-left: 4px solid #4caf50;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+">
+  <strong>📘 Explanation:</strong>
+  <div id="descriptionText"></div>
+</div>
+  <br>
+ <div id="nextBtnWrapperrcm7" class="fixed bottom-0 left-0 w-full px-4 py-2 bg-none shadow-md">
+  <button id="nextBtnrcm7"
+    onclick="submitAnswer()"
+    class="w-full bg-purple-600 text-white font-bold text-sm py-2 rounded-full transition duration-300 ease-in-out hover:bg-purple-700 shadow-xl">
+    Next Question ➲
+  </button>
+</div>
+</div>
+
+<!-- Result Page -->
+<div id="resultPagercm7" class="card w-full max-w-md mx-1.5 hidden text-center">
+<img width="100%" src="https://m2.getsitecontrol.com/images/273034/c05927489375956da86dcdf1d58f7c9f_323970804.jpeg" style="position:absolute; height:150px; border-radius: 0px; left:0px; top:0px; z-index:-1;" />
+<h2 id="quizTitleResult" class="text-2xl font-bold text-center text-red-600 mb-2">म.प्र. सामान्य ज्ञान<p style="color:red; font-size:16px; letter-spacing:1.5px;">Quiz - 27</p></h2>
+  <div class="text-2xl mb-4">Your Score<br><span id="finalScorercm7" class="text-4xl text-white-600 font-bold">0 %</span></div>
+  <div id="userRankrcm7" class="mt-4 text-blue-700 text-lg font-semibold text-center"></div><br>
+  <div class="bg-white text-purple-700 p-2 rounded-lg shadow mb-4">
+    <div class="flex justify-between gap-2 mt-0 text-sm">
+      <div>
+      <div class="bg-blue-100 text-blue-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold" id="completionrcm7"></p>
+        <p class="text-sm">पूर्णता</p>
+      </div></div>
+      <div>
+        <div class="bg-gray-100 text-gray-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold" id="totalQrcm7"></p>
+        <p class="text-sm">कुल प्रश्न</p>
+      </div></div>
+      <div>
+      <div class="bg-green-100 text-green-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold text-green-600" id="correctrcm7"></p>
+        <p class="text-sm">सही</p>
+      </div></div>
+      <div>
+      <div class="bg-red-100 text-red-800 px-3.5 py-2 rounded-xl shadow-sm">
+        <p class="font-bold text-red-600" id="wrongrcm7"></p>
+        <p class="text-sm">गलत</p>
+      </div></div>
+    </div>
+  </div>
+ 
+  <div id="topLeaderboardrcm7" class="bg-purple-100 text-purple-800 p-4 rounded shadow text-left text-sm max-h-60 overflow-y-auto mb-4"></div> 
+ 
+  <div id="scoreHistoryrcm7" class="bg-white text-purple-900 p-4 rounded shadow text-left text-sm max-h-60 overflow-y-auto"></div> <br>
+  <div id="answerReviewrcm7" class="bg-white text-red-600 p-4 rounded text-left text-sm max-h-100 overflow-y-auto mb-4"></div>
+  
+  <button onclick="showRestartPopup()"
+  class="mt-6 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-full shadow-lg hover:scale-105 transform transition duration-300 ease-in-out hover:shadow-xl flex items-center gap-2 mx-auto">
+  Restart Quiz
+</button>
+
+  <div class="text-center">
+<!-- Restart Quiz Popup -->
+<div id="restartPopup" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden px-5">
+  <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="restartPopupBox">
+    <h2 class="text-xl font-bold text-purple-800 mb-4">फिर से प्रयास करें?</h2>
+    <p class="text-gray-700 mb-6">क्या आप क्विज़ को फिर से शुरू करना चाहते हैं?</p>
+    <div class="flex justify-between">
+      <button onclick="hideRestartPopup()"
+        class="px-4 py-2 bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition">
+        ❌ नहीं
+      </button>
+      <button onclick="resetQuiz()"
+        class="px-5 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold rounded-full hover:scale-105 hover:shadow-lg transition transform duration-300">
+        ✅ हाँ, शुरू करें
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+<script>
+let currentQuestion = 0;
+let score = 0;
+let timer;
+let timeLeft = 60;
+const questions = [
+  
+ 
+  {
+    "question": "निम्न में किस भाषा का प्रथम विश्वविद्यालय म.प्र. में 2008 में खोला गया?",
+    "options": ["उर्दू", "संस्कृत", "हिन्दी", "इनमें से कोई नही"],
+    "answer": 1,
+    "description": "मध्य प्रदेश में संस्कृत की शिक्षा के लिए प्रथम विश्वविद्यालय महर्षि पाणिनी संस्कृत एवं वैदिक विश्वविद्यालय है, जिसकी स्थापना 2008 में उज्जैन में हुई थी, और यह मूल रूप से महर्षि पाणिनी संस्कृत विश्वविद्यालय था।"
+  },
+  {
+    "question": "मध्यप्रदेश का पहला मेडीकल विश्वविद्यालय कहाँ स्थापित हुआ है?",
+    "options": ["इंदौर", "भोपाल", "सागर", "जबलपुर"],
+    "answer": 3,
+    "description": "मध्य प्रदेश का पहला मेडिकल विश्वविद्यालय ( मध्य प्रदेश आयुर्विज्ञान विश्वविद्यालय ) जबलपुर में स्थापित हुआ था और इसकी स्थापना 2011 में हुई थी।  "
+  },
+  {
+    "question": "मध्यप्रदेश में कितने शास. विश्वविद्यालय हैं?",
+    "options": ["12", "13", "16", "25"],
+    "answer": 3,
+    "description": "मध्यप्रदेश में 25 शासकीय विश्वविद्यालय हैं।"
+  },
+  {
+    "question": "माखनलाल चतुर्वेदी राष्ट्रीय पत्रकारिता विश्वविद्यालय की स्थापना कब की गई?",
+    "options": ["जनवरी, 1991", "1990", "फरवरी, 1991", "1993"],
+    "answer": 1,
+    "description": "माखनलाल चतुर्वेदी राष्ट्रीय पत्रकारिता एवं संचार विश्वविद्यालय की स्थापना 1990 में मध्य प्रदेश सरकार द्वारा की गई थी। यह विश्वविद्यालय पत्रकारिता, जनसंचार, कंप्यूटर अनुप्रयोग और मीडिया प्रबंधन के क्षेत्र में शिक्षा प्रदान करता है।"
+  },
+  {
+    "question": "मध्यप्रदेश का दंत चिकित्सा महाविद्यालय है-",
+    "options": ["इंदौर", "भोपाल", "ग्वालियर", "जबलपुर"],
+    "answer": 0,
+    "description": "मध्य प्रदेश का पहला और सरकारी दंत चिकित्सा संस्थान, इंदौर, 1961 में शुरू हुआ था।"
+  },
+  {
+    "question": "मध्यप्रदेश का पशु चिकित्सालय महाविद्यालय कहाँ पर है?",
+    "options": ["इंदौर", "महू", "रतलाम", "पीलू खेडी"],
+    "answer": 2,
+    "description": "मध्यप्रदेश का पशु चिकित्सा महाविद्यालय रतलाम में स्थित है।"
+  },
+  {
+    "question": "राज्य का प्रथम यूनानी चिकित्सा महाविद्यालय है?",
+    "options": ["खण्डवा", "बुरहानपुर", "मंदसौर", "इनमें से कोई नहीं"],
+    "answer": 1,
+    "description": "राज्य का प्रथम यूनानी चिकित्सा महाविद्यालय बुरहानपुर में है।"
+  },
+  {
+    "question": "मध्यप्रदेश के किस विश्वविद्यालय ने विदेशी विश्वविद्यालय के साथ अध्ययन एवं अनुसंधान के लिए सहमति दी है?",
+    "options": ["जे.एन.के.व्ही.व्ही.", "डी.ए.व्ही.व्ही.", "दुर्गावती", "हरिसिंह गौर"],
+    "answer": 1,
+    "description": "देवी अहिल्या विश्वविद्यालय (डी.ए.व्ही.व्ही.) ने विदेशी विश्वविद्यालयों से अध्ययन एवं अनुसंधान हेतु समझौता किया है।"
+  },
+  {
+    "question": "प्रदेश का सबसे पुराना चिकित्सा महाविद्यालय है-",
+    "options": ["गजराराजे चिकित्सा महाविद्यालय (ग्वालियर)", "महात्मा गाँधी मेमोरियल चिकित्सा महाविद्यालय (इंदौर)", "शासकीय चिकित्सा महाविद्यालय (जबलपुर)", "एस.एन.मेडिकल कॉलेज (रीवा)"],
+    "answer": 0,
+    "description": "मध्य प्रदेश का सबसे पुराना चिकित्सा महाविद्यालय ग्वालियर का गजरा राजा मेडिकल कॉलेज (जीआरएमसी) है, जिसकी स्थापना 1946 में जीवाजी राव सिंधिया ने की थी. इसका उद्घाटन 1946 में हुआ था।"
+  },
+  
+  {
+    "question": "मध्यप्रदेश में राजा भोज खुला विश्व विद्यालय कहाँ है?",
+    "options": ["ग्वालियर", "इंदौर", "उज्जैन", "भोपाल"],
+    "answer": 3,
+    "description": "राजा भोज खुला विश्वविद्यालय भोपाल में स्थित है।"
+  },
+  {
+    "question": "म.प्र. में शासकीय मेडिकल कॉलेजों की संख्या 2019 में कितनी हो गयी?",
+    "options": ["4", "5", "6", "14"],
+    "answer": 3,
+    "description": "2019 तक मध्यप्रदेश में शासकीय मेडिकल कॉलेजों की संख्या 14 हो गई थी।"
+  },
+  {
+    "question": "मध्यप्रदेश के शिक्षण संस्थानों के संबंध में असत्य कथन को छाँटिए-",
+    "options": ["समाजकार्य महाविद्यालय इंदौर में है", "जबलपुर में दो विश्वविद्यालय है", "प्रदेश के तीन वि.वि. 1964 में स्थापित किये गये", "उपरोक्त सभी कथन सत्य है"],
+    "answer": 3,
+    "description": "इनमें से सभी कथन सत्य हैं, अतः असत्य कथन कोई नहीं है।"
+  },
+  {
+    "question": "मध्यप्रदेश पाठ्य-पुस्तक निगम की स्थापना कब की गई?",
+    "options": ["1966", "1968", "1970", "1972"],
+    "answer": 1,
+    "description": "मध्यप्रदेश पाठ्य-पुस्तक निगम की स्थापना 07.08.1968 को की गई थी, जब यह मध्य प्रदेश सोसायटी रजिस्ट्रेशन एक्ट, 1959 के अंतर्गत एक पंजीकृत सोसायटी बनी। निगम का मुख्य कार्य मध्य प्रदेश के स्कूलों के लिए पाठ्यपुस्तकों का प्रकाशन और वितरण करना है।"
+  },
+  {
+    "question": "मध्यप्रदेश उच्च शिक्षा अनुदान आयोग की स्थापना कब की गई?",
+    "options": ["1969", "1971", "1973", "1978"],
+    "answer": 2,
+    "description": "मध्यप्रदेश उच्च शिक्षा अनुदान आयोग की स्थापना 1973 में हुई।"
+  },
+  {
+    "question": "सर्वाधिक महाविद्यालय किस विश्वविद्यालय के अंतर्गत आते है?",
+    "options": ["डॉ. हरिसिंह गौर विश्वविद्यालय", "विक्रम विश्वविद्यालय", "देवी अहिल्या विश्वविद्यालय", "रानी दुर्गावती विश्वविद्यालय"],
+    "answer": 0,
+    "description": "सबसे अधिक महाविद्यालय देडॉ. हरिसिंह गौर विश्वविद्यालय, सागर के अंतर्गत आते हैं।"
+  },
+  {
+    "question": "डॉ. अम्बेडकर राष्ट्रीय सामाजिक विज्ञान संस्थान कहाँ है?",
+    "options": ["जामनगर", "धामनोद", "महू", "जावरा"],
+    "answer": 2,
+    "description": "डॉ. अम्बेडकर राष्ट्रीय सामाजिक विज्ञान संस्थान महू में स्थित है।"
+  },
+  {
+    "question": "लक्ष्मीबाई कॉलेज ऑफ फिजिकल एजुकेशन 1957 में कहाँ स्थापित किया गया?",
+    "options": ["ग्वालियर", "भोपाल", "इंदौर", "जबलपुर"],
+    "answer": 0,
+    "description": "लक्ष्मीबाई कॉलेज ऑफ फिजिकल एजुकेशन 1957 में ग्वालियर में स्थापित किया गया।"
+  },
+  {
+    "question": "मध्यप्रदेश के किस स्थान पर कृषि महाविद्यालय नहीं है?",
+    "options": ["इंदौर", "खण्डवा", "सीहोर", "भोपाल"],
+    "answer": 3,
+    "description": "मध्यप्रदेश में भोपाल में कृषि महाविद्यालय नहीं है।"
+  },
+  {
+    "question": "माध्यमिक शिक्षा मण्डल का कार्यालय कहाँ है?",
+    "options": ["इंदौर", "भोपाल", "उज्जैन", "ग्वालियर"],
+    "answer": 1,
+    "description": "माध्यमिक शिक्षा मंडल का मुख्यालय भोपाल में स्थित है।"
+  },
+  
+  {
+    "question": "मध्यप्रदेश का पहला मेडीकल विश्वविद्यालय कहाँ स्थापित हुआ है?",
+    "options": ["इंदौर", "भोपाल", "सागर", "जबलपुर"],
+    "answer": 3,
+    "description": "मध्य प्रदेश का पहला मेडिकल विश्वविद्यालय ( मध्य प्रदेश आयुर्विज्ञान विश्वविद्यालय ) जबलपुर में स्थापित हुआ था और इसकी स्थापना 2011 में हुई थी।  "
+  }
+  
+];
+
+function anonymizePreviousYouEntry() {
+  let leaderboardrcm7 = JSON.parse(localStorage.getItem("leaderboardrcm7") || "[]");
+
+  const existingNames = leaderboardrcm7.map(e => e.name);
+  leaderboardrcm7 = leaderboardrcm7.map(entry => {
+    if (entry.name === "you") {
+      return { ...entry, name: generateUniqueRandomName(existingNames) };
+    }
+    return entry;
+  });
+
+  localStorage.setItem("leaderboardrcm7", JSON.stringify(leaderboardrcm7));
+}
+
+window.onload = () => {
+questions.sort(() => Math.random() - 0.5); 
+  anonymizePreviousYouEntry();
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7"));
+
+  if (!localStorage.getItem("consentGivenrcm7")) {
+    document.getElementById("consentScreenrcm7").classList.remove("hidden");
+    return;
+  }
+
+  if (saved && saved.completed) {
+    showResultPage(saved);
+  } else if (saved && !saved.completed && typeof saved.currentQuestion === "number") {
+    document.getElementById("continueModalrcm7").classList.remove("hidden");
+  } else {
+    document.getElementById("quizPagercm7").classList.remove("hidden");
+    showQuestion();
+  }
+};
+
+function handleNextClick() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || { answered: {}, selected: {} };
+  const answeredStatus = saved.answered[currentQuestion];
+
+  // ✅ Allow submit if already answered (even via timeout)
+  if (answeredStatus === "correct" || answeredStatus === "wrong") {
+    submitAnswer();
+    return;
+  }
+
+  // ❌ If not answered, shake options
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => {
+    opt.classList.add("shake-error");
+    setTimeout(() => opt.classList.remove("shake-error"), 500);
+  });
+}
+
+
+function acceptConsent() {
+  const checkbox = document.getElementById("consentCheckbox");
+  const consentLabel = document.querySelector(".consent-box"); // label पर class ज़रूरी है
+
+  if (!checkbox.checked) {
+    consentLabel.classList.add("shake-error");
+
+    setTimeout(() => {
+      consentLabel.classList.remove("shake-error");
+    }, 5200);
+
+    return;
+  }
+
+  // ✅ अगर चेक किया गया है तो proceed करें
+  localStorage.setItem("consentGivenrcm7", "true");
+  document.getElementById("consentScreenrcm7").classList.add("hidden");
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7"));
+  if (saved && !saved.completed && typeof saved.currentQuestion === "number") {
+    document.getElementById("continueModalrcm7").classList.remove("hidden");
+  } else {
+    document.getElementById("quizPagercm7").classList.remove("hidden");
+    showQuestion();
+  }
+}
+
+function generateLeaderboardrcm7(userScorePercent) {
+  const namesFemale = ["गुंजन", "निहारिका", "कविता", "प्रिया", "स्वाति", "पूजा", "स्नेहा", "अनिता", "नेहा", "शालिनी","आरती कुशवाह", "किरण", "राधा", "संगीता", "मधु", "रेणु", "नंदिनी", "शिवानी", "तृप्ति", "भारती",
+"दिव्या", "पारुल", "प्रियंका", "आराधना", "ज्योति रावत", "मेघा", "तनु यादव", "रुचि", "रचना", "ममता",
+"कंचन शर्मा", "दीपा", "श्वेता शर्मा", "नूतन", "कल्पना", "सावित्री", "लक्ष्मी", "भावना", "अर्चना", "सुजाता",
+"कुहू यादव", "इरा खान", "पायल", "तन्वी रावत", "मान्या अवस्थी", "निकिता", "कविता", "नेहा शर्मा", "रिमा यादव", "अनामिका"];
+  const namesMale = ["अर्जुन वर्मा", "राहुल शर्मा", "अमित सिंह", "सौरभ पटेल", "अभिषेक त्रिपाठी", "विक्रम राठौर", "मनोज मिश्रा", "संजय यादव", "दीपक अग्रवाल", "अजय गुप्ता",
+"नितिन जोशी", "मयंक तिवारी", "पंकज चौधरी", "आकाश कुशवाह", "विकास मालवीय", "अंकित ठाकुर", "करण महाजन", "अमन कश्यप", "कुशल चतुर्वेदी", "रवि शुक्ला",
+"प्रमोद श्रीवास्तव", "सुमित सक्सेना", "नरेश रावत", "विनय पांडेय", "शिवम गुप्ता", "प्रकाश राजपूत", "सुनील ठाकुर", "राजीव वर्मा", "नीरज कुमार", "गौरव शर्मा",
+"योगेश सेठ", "हर्ष रावत", "दिनेश चौहान", "अशोक उपाध्याय", "ललित सेन", "कमलेश यादव", "अनिल जैन", "तेजस दवे", "रोहित बिष्ट", "शैलेश परमार",
+"भूपेंद्र यादव", "देवेश शंकर", "राजेश राठौड़", "श्रवण नागर", "मोहित मेहता", "धीरज बंसल", "विवेक सहगल", "अनुज बग्गा", "तरुण माथुर", "संदीप कुशवाह"];
+  const usedNames = new Set();
+
+  function getRandomName() {
+    let name;
+    do {
+      name = Math.random() < 0.8
+        ? namesFemale[Math.floor(Math.random() * namesFemale.length)]
+        : namesMale[Math.floor(Math.random() * namesMale.length)];
+    } while (usedNames.has(name));
+    usedNames.add(name);
+    return name;
+  }
+
+  function getRandomScore() {
+    return Math.floor(Math.random() * 35) + 60; // 60 to 90
+  }
+
+  let randomUsers = Array.from({ length: 9 }, () => ({
+    name: getRandomName(),
+    score: getRandomScore()
+  }));
+
+  let leaderboardrcm7, userRank;
+
+  if (userScorePercent >= 60) {
+    randomUsers.push({ name: "you", score: userScorePercent });
+    leaderboardrcm7 = [...randomUsers].sort((a, b) => b.score - a.score);
+    userRank = leaderboardrcm7.findIndex(user => user.name === "you") + 1;
+  } else {
+    // Add an extra random user to make 10 total (since 'you' is not included)
+    randomUsers.push({ name: getRandomName(), score: getRandomScore() });
+    leaderboardrcm7 = [...randomUsers].sort((a, b) => b.score - a.score);
+    userRank = Math.floor(Math.random() * (2000 - 500 + 1)) + 500; // Random rank 500–2000
+  }
+
+  const top10 = leaderboardrcm7.slice(0, 10);
+  return { top10, userRank };
+}
+
+function generateUniqueRandomName(usedNames) {
+  const allNames = ["गुंजन", "निहारिका", "कविता", "प्रिया", "स्वाति", "पूजा", "स्नेहा", "अनिता", "नेहा", "शालिनी","आरती कुशवाह", "किरण", "राधा", "संगीता", "मधु", "रेणु", "नंदिनी", "शिवानी", "तृप्ति", "भारती",
+"दिव्या", "पारुल", "प्रियंका", "आराधना", "ज्योति रावत", "मेघा", "तनु यादव", "रुचि", "रचना", "ममता",
+"कंचन शर्मा", "दीपा", "श्वेता शर्मा", "नूतन", "कल्पना", "सावित्री", "लक्ष्मी", "भावना", "अर्चना", "सुजाता",
+"कुहू यादव", "इरा खान", "पायल", "तन्वी रावत", "मान्या अवस्थी", "निकिता", "कविता", "नेहा शर्मा", "रिमा यादव", "अनामिका", "अर्जुन वर्मा", "राहुल शर्मा", "अमित सिंह", "सौरभ पटेल", "अभिषेक त्रिपाठी", "विक्रम राठौर", "मनोज मिश्रा", "संजय यादव", "दीपक अग्रवाल", "अजय गुप्ता",
+"नितिन जोशी", "मयंक तिवारी", "पंकज चौधरी", "आकाश कुशवाह", "विकास मालवीय", "अंकित ठाकुर", "करण महाजन", "अमन कश्यप", "कुशल चतुर्वेदी", "रवि शुक्ला",
+"प्रमोद श्रीवास्तव", "सुमित सक्सेना", "नरेश रावत", "विनय पांडेय", "शिवम गुप्ता", "प्रकाश राजपूत", "सुनील ठाकुर", "राजीव वर्मा", "नीरज कुमार", "गौरव शर्मा",
+"योगेश सेठ", "हर्ष रावत", "दिनेश चौहान", "अशोक उपाध्याय", "ललित सेन", "कमलेश यादव", "अनिल जैन", "तेजस दवे", "रोहित बिष्ट", "शैलेश परमार",
+"भूपेंद्र यादव", "देवेश शंकर", "राजेश राठौड़", "श्रवण नागर", "मोहित मेहता", "धीरज बंसल", "विवेक सहगल", "अनुज बग्गा", "तरुण माथुर", "संदीप कुशवाह"];
+  let name;
+  do {
+    name = allNames[Math.floor(Math.random() * allNames.length)];
+  } while (usedNames.includes(name));
+  return name;
+}
+
+function showDescription(description) {
+  const descBox = document.getElementById("descriptionBox");
+  const descText = document.getElementById("descriptionText");
+
+  descText.innerHTML = description;
+  descBox.style.display = "block";
+
+  // एनिमेशन शुरू करने से पहले opacity और transform reset करें
+  requestAnimationFrame(() => {
+    descBox.style.opacity = 1;
+    descBox.style.transform = "translateY(0)";
+  });
+}
+
+
+function resumeQuiz() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7"));
+  currentQuestion = saved.currentQuestion || 0;
+  score = saved.score || 0;
+  document.getElementById("continueModalrcm7").classList.add("hidden");
+  document.getElementById("quizPagercm7").classList.remove("hidden");
+  showQuestion();
+}
+
+function startFresh() {
+  localStorage.removeItem("quizUserrcm7");
+  document.getElementById("continueModalrcm7").classList.add("hidden");
+  currentQuestion = 0;
+  score = 0;
+  document.getElementById("quizPagercm7").classList.remove("hidden");
+  showQuestion();
+}
+
+function renderQuestionPalette() {
+  const palette = document.getElementById("questionPalettercm7");
+  palette.innerHTML = ""; // पहले साफ़ करें
+
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i + 1;
+    btn.className = "w-8 h-8 rounded-full border text-sm font-semibold flex items-center justify-center";
+    
+    if (i === currentQuestion) {
+      btn.classList.add("bg-purple-600", "text-white");
+    } else {
+      btn.classList.add("bg-white", "text-purple-800", "border-purple-400");
+    }
+
+    btn.disabled = true; // user click न कर सके (optional)
+    palette.appendChild(btn);
+  }
+}
+
+function showResultPage(data) {
+  document.getElementById("quizPagercm7").classList.add("hidden");
+  document.getElementById("resultPagercm7").classList.remove("hidden");
+
+   const scorePercent = data.score;
+
+  // Set Score Data
+  document.getElementById("finalScorercm7").textContent = `${scorePercent} %`;
+  document.getElementById("completionrcm7").textContent = `${scorePercent}%`;
+  document.getElementById("totalQrcm7").textContent = data.total;
+  document.getElementById("correctrcm7").textContent = data.correct;
+  document.getElementById("wrongrcm7").textContent = data.total - data.correct;
+
+  // Review Section
+  const review = data.review.map((q, i) => `
+  <p style="line-height:1.7;"><strong>Q${i + 1} :</strong> ${q.question}<br/>
+  <span class="text-blue-700">✔ सही उत्तर : ${q.correct}</span></p>
+  ${q.description ? `
+  <div class="desc-box" style="background:#f9f9f9; padding:10px; font-size:10px; color:green; border-left:4px solid green;">
+    <strong>Explanation:</strong><p style="font-size:10px; color:#000;"> ${q.description}</p>
+  </div>` : ""}
+`).join("<hr class='my-2'/>");
+  document.getElementById("answerReviewrcm7").innerHTML = review;
+
+  // 🏆 NEW: Use updated generateLeaderboard logic
+  const { top10, userRank } = generateLeaderboardrcm7(scorePercent);
+
+  // Render Rank
+  document.getElementById("userRankrcm7").textContent = `🎖️ आपकी रैंक : ${userRank}`;
+
+  // Render Top 10 Leaderboard
+  const usedNames = [];
+  const leaderboardHTML = top10.map((entry, i) => {
+    const isYou = entry.name === "you";
+    const name = isYou ? "you" : generateUniqueRandomName(usedNames);
+    usedNames.push(name);
+    return `
+      <div class="flex justify-between items-center px-3 py-1 rounded ${isYou ? 'bg-yellow-100 font-bold' : ''}">
+        <div class="w-6 text-left text-gray-700">${i + 1}.</div>
+        <div class="flex-1 text-center text-purple-800">${name}</div>
+        <div class="text-sm bg-purple-500 text-white px-2 py-1 rounded-full">${entry.score} %</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("topLeaderboardrcm7").innerHTML = `<strong class="block mb-2">📊 Top 10 Leaderboard</strong>${leaderboardHTML}`;
+
+  // 🕓 Save History
+  let history = JSON.parse(localStorage.getItem("scoreHistoryrcm7") || "[]");
+  history.unshift({ score: scorePercent, date: new Date().toLocaleString() });
+  history = history.sort((a, b) => b.score - a.score).slice(0, 2);
+  localStorage.setItem("scoreHistoryrcm7", JSON.stringify(history));
+
+  document.getElementById("scoreHistoryrcm7").innerHTML = 
+    `<strong class="text-sl block mb-2">Your Top Attempts :</strong>
+     <div class="space-y-3">
+       ${history.map((h, i) => {
+         const badgeClass = getScoreBadge(h.score);
+         const isBest = h.score === Math.max(...history.map(x => x.score));
+         return `
+           <div class="bg-white border border-purple-300 rounded-xl p-4 shadow-md flex justify-between items-center">
+             <div>
+               <p class="font-semibold text-purple-800">Attempt ${i + 1}</p>
+               <p class="text-sm text-gray-600 mt-1">${h.date}</p>
+               ${isBest ? `<span class="inline-block mt-1 text-xs text-green-700 font-semibold">🎯 Best Attempt</span>` : ""}
+             </div>
+             <div class="px-4 py-1 rounded-full text-sm font-bold shadow ${badgeClass}">${h.score}%</div>
+           </div>
+         `;
+       }).join("")}
+     </div>`;
+
+  // 🎉 Confetti
+  confetti({
+    particleCount: 140,
+    spread: 100,
+    origin: { y: 0.1 }
+  });
+}
+
+ 
+function getScoreBadge(score) {
+  if (score >= 90) return 'bg-green-600 text-white';
+  if (score >= 70) return 'bg-yellow-500 text-white';
+  return 'bg-red-500 text-white';
+}
+
+function getProcessedLeaderboardrcm7() {
+  const rawData = JSON.parse(localStorage.getItem('leaderboardrcm7') || '[]');
+  const processed = [];
+  const usedNames = [];
+
+  rawData.forEach(entry => {
+    if (entry.name === 'you') {
+      processed.push({ name: 'you', score: entry.score });
+    } else {
+      let randomName = generateRandomName(usedNames);
+      usedNames.push(randomName);
+      processed.push({ name: randomName, score: entry.score });
+    }
+  });
+
+  return processed.sort((a, b) => b.score - a.score);
+}
+
+function submitAnswer() {
+  currentQuestion++;
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || { answered: {} };
+saved.currentQuestion = currentQuestion;
+saved.score = score;
+saved.total = questions.length;
+saved.completed = false;
+localStorage.setItem("quizUserrcm7", JSON.stringify(saved));
+
+  if (currentQuestion >= questions.length) {
+    const review = questions.map(q => ({ question: q.question, correct: q.options[q.answer], description: q.description }));
+    const result = { completed: true, correct: score, score: Math.round((score / questions.length) * 100), total: questions.length, review };
+    let leaderboardrcm7 = JSON.parse(localStorage.getItem("leaderboardrcm7") || "[]");
+leaderboardrcm7 = leaderboardrcm7.filter(entry => entry.name !== "you");
+leaderboardrcm7.push({ name: "you", score: Math.round((score / questions.length) * 100) });
+leaderboardrcm7.sort((a, b) => b.score - a.score);
+localStorage.setItem("leaderboardrcm7", JSON.stringify(leaderboardrcm7));
+
+// Update current rank
+const rank = leaderboardrcm7.findIndex(entry => entry.name === "you") + 1;
+document.getElementById("userRankrcm7").textContent = `🎖️ आपकी रैंक : ${rank}`;
+    score = Math.round((score / questions.length) * 100);
+    localStorage.setItem("quizUserrcm7", JSON.stringify(result));
+    showResultPage(result);
+  } else {
+    showQuestion();
+  }
+}
+
+function renderQuestionPalette() {
+  const palette = document.getElementById("questionPalettercm7");
+  palette.innerHTML = "";
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || {};
+  const answered = saved.answered || {};
+
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("button");
+btn.textContent = i + 1;
+btn.className = "palette-btn";  // ✅ Simplified
+
+if (i === currentQuestion) {
+  btn.classList.add("current");
+}
+
+if (answered[i] === "correct") {
+  btn.classList.add("correct");
+} else if (answered[i] === "wrong") {
+  btn.classList.add("wrong");
+}
+    // क्लिक पर सवाल पर जाएँ
+    btn.onclick = () => {
+      currentQuestion = i;
+      showQuestion();
+    };
+
+    palette.appendChild(btn);
+  }
+}
+
+function saveScoreToLeaderboardrcm7(score) {
+  const leaderboardrcm7 = JSON.parse(localStorage.getItem('leaderboardrcm7') || '[]');
+
+  // पिछले 'you' को random नाम देकर सेव करें (ताकि नए यूज़र को दिखे)
+  leaderboardrcm7.forEach(entry => {
+    if (entry.name === 'you') {
+      entry.name = generateRandomName(leaderboardrcm7.map(e => e.name));
+    }
+  });
+
+  // अब नया 'you' add करें
+  leaderboardrcm7.push({ name: 'you', score });
+
+  localStorage.setItem('leaderboardrcm7', JSON.stringify(leaderboardrcm7));
+}
+
+function showQuestion() {
+  clearInterval(timer);
+  timeLeft = 30;
+  const timerEl = document.getElementById("timerrcm7");
+  timerEl.classList.remove("blink");
+  timerEl.textContent = `${timeLeft}s`;
+
+  timer = setInterval(() => {
+  timeLeft--;
+  timerEl.textContent = `${timeLeft}s`;
+
+  if (timeLeft <= 15) {
+    timerEl.classList.remove("blink");
+    void timerEl.offsetWidth;
+    timerEl.classList.add("blink");
+
+    document.getElementById("timerrcm7Text").textContent = "⏳ जल्दी उत्तर दें!";
+  } else {
+    document.getElementById("timerrcm7Text").textContent = "";
+  }
+
+  if (timeLeft <= 0) {
+    clearInterval(timer);
+    autoSubmitAnswer();
+  }
+}, 1000);
+
+  const q = questions[currentQuestion];
+  document.getElementById("questionCounterrcm7").textContent = `Q ${currentQuestion + 1}/${questions.length}`;
+
+  const questionTextEl = document.getElementById("questionText");
+  questionTextEl.classList.remove("zoom-out");
+  void questionTextEl.offsetWidth;
+  questionTextEl.textContent = q.question;
+  questionTextEl.classList.add("zoom-out");
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  // ✅ CLEAR DESCRIPTION
+  const descBox = document.getElementById("descriptionBox");
+  const descText = document.getElementById("descriptionText");
+  descBox.style.display = "none";
+  descBox.style.opacity = 0;
+  descBox.style.transform = "translateY(10px)";
+  descText.innerHTML = "";
+
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || { answered: {}, selected: {} };
+  const answeredStatus = saved.answered[currentQuestion];
+  const selectedOption = saved.selected ? saved.selected[currentQuestion] : null;
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option zoom-out";
+
+    const optionLabel = String.fromCharCode(65 + i);
+    div.innerHTML = `<strong>${optionLabel}.</strong> ${opt}`;
+
+    if (answeredStatus) {
+      if (i === q.answer) div.classList.add("correct");
+      if (typeof selectedOption === "number" && selectedOption === i && selectedOption !== q.answer) {
+        div.classList.add("wrong");
+      }
+    } else {
+      div.onclick = () => selectOption(div, i, q.answer);
+    }
+
+    container.appendChild(div);
+  });
+
+  if (answeredStatus) {
+    Array.from(container.children).forEach(opt => {
+      opt.onclick = null;
+    });
+  }
+
+  renderQuestionPalette();
+
+  const nextBtn = document.getElementById("nextBtnrcm7");
+  nextBtn.onclick = handleNextClick;
+  document.getElementById("nextBtnWrapperrcm7").style.display = "block";
+}
+
+function autoSubmitAnswer() {
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || { answered: {}, selected: {} };
+  const q = questions[currentQuestion];
+
+  // कोई उत्तर नहीं चुना गया - timeout default = गलत
+  saved.answered[currentQuestion] = "wrong";
+  saved.selected = saved.selected || {};
+  saved.selected[currentQuestion] = null;
+
+  // localStorage में सेव करें
+  localStorage.setItem("quizUserrcm7", JSON.stringify(saved));
+
+  // सही उत्तर दिखाएँ
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option zoom-out";
+    const optionLabel = String.fromCharCode(65 + i);
+    div.innerHTML = `<strong>${optionLabel}.</strong> ${opt}`;
+    if (i === q.answer) div.classList.add("correct");
+    container.appendChild(div);
+  });
+
+  showDescription(q.description); // ✅ ये भी add कर सकते हैं
+
+  // अब actual submit करें
+  setTimeout(() => {
+    submitAnswer();
+  }, 2000);
+}
+
+
+function selectOption(elem, selected, correct) {
+  clearInterval(timer);
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => opt.onclick = null);
+
+  // Save Answer Status
+  const saved = JSON.parse(localStorage.getItem("quizUserrcm7")) || { answered: {} };
+  if (selected === correct) {
+    elem.classList.add("correct");
+    score++;
+    saved.answered[currentQuestion] = "correct";
+  } else {
+    elem.classList.add("wrong");
+    options[correct].classList.add("correct");
+    saved.answered[currentQuestion] = "wrong";
+  }
+  
+  showDescription(questions[currentQuestion].description);
+
+  saved.score = score;
+  saved.selected = saved.selected || {};
+saved.selected[currentQuestion] = selected;
+  saved.currentQuestion = currentQuestion;
+  saved.total = questions.length;
+  saved.completed = false;
+  localStorage.setItem("quizUserrcm7", JSON.stringify(saved));
+  saved.selectedOption = saved.selectedOption || {};
+  saved.selectedOption[currentQuestion] = selected;
+  renderQuestionPalette(); // Palette रंग अपडेट करें
+
+  const nextBtn = document.querySelector("button[onclick='submitAnswer()']");
+  nextBtn.textContent = currentQuestion === questions.length - 1 ? "💥 Show Result" : "Next Question ➲";
+}
+
+
+function resetQuiz() {
+  // Popup को हाइड करें
+  document.getElementById("restartPopup").classList.add("hidden");
+
+  // क्विज प्रगति और रिज़ल्ट हटाएं
+  localStorage.removeItem("quizUserrcm7");
+
+  // सवालों को रैंडमाइज़ करें
+  questions.sort(() => Math.random() - 0.5);
+
+  // इनिशियल वैल्यूज सेट करें
+  currentQuestion = 0;
+  score = 0;
+  
+  const descBox = document.getElementById("descriptionBox");
+  if (descBox) {
+    descBox.style.display = "none";
+    descBox.style.opacity = 0;
+    descBox.style.transform = "translateY(10px)";
+  }
+
+  // रिजल्ट पेज छुपाएँ और क्विज़ पेज दिखाएँ
+  document.getElementById("resultPagercm7").classList.add("hidden");
+  document.getElementById("quizPagercm7").classList.remove("hidden");
+
+  showQuestion(); // पहला सवाल दिखाएँ
+}
+
+</script>
+<script>
+// ✅ Consent checkbox से बटन enable/disable करें
+document.addEventListener("DOMContentLoaded", () => {
+  const checkbox = document.getElementById("consentCheckbox");
+  const startBtn = document.getElementById("startQuizBtn");
+
+  checkbox.addEventListener("change", () => {
+    startBtn.disabled = !checkbox.checked;
+    startBtn.classList.toggle("opacity-50", !checkbox.checked);
+    startBtn.classList.toggle("cursor-not-allowed", !checkbox.checked);
+  });
+});
+
+// ✅ Start Quiz Button Handler
+function startQuiz() {
+  document.getElementById("consentPagercm7").classList.add("hidden");
+  document.getElementById("quizPagercm7").classList.remove("hidden");
+  showQuestion();
+}
+</script>
+<script>
+  window.addEventListener("load", () => {
+    const loader = document.getElementById("loaderOverlay");
+    if (loader) loader.style.display = "none";
+  });
+</script>
+
+<script>
+function showRestartPopup() {
+  const popup = document.getElementById("restartPopup");
+  const box = document.getElementById("restartPopupBox");
+
+  popup.classList.remove("hidden");
+
+  // Animate In
+  setTimeout(() => {
+    box.classList.add("scale-100", "opacity-100");
+    box.classList.remove("scale-95", "opacity-0");
+  }, 50);
+}
+
+function hideRestartPopup() {
+  const popup = document.getElementById("restartPopup");
+  const box = document.getElementById("restartPopupBox");
+
+  // Animate Out
+  box.classList.remove("scale-100", "opacity-100");
+  box.classList.add("scale-95", "opacity-0");
+
+  setTimeout(() => {
+    popup.classList.add("hidden");
+  }, 300);
+}
+</script>
